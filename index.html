@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="so">
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isku qorista Tababarka Horumarin Webbiyada - Frontend Workshop Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4285F4, #34A853);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .soomali {
+            color: #F4B400;
+            font-weight: bold;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #4285F4;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #EA4335;
+            display: inline-block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .soomali-label {
+            color: #0F9D58;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #4285F4;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+        }
+
+        .required::after {
+            content: " *";
+            color: #EA4335;
+        }
+
+        .checkbox-group {
+            margin-top: 10px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4285F4, #34A853);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(66, 133, 244, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(66, 133, 244, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Frontend Web Development Workshop Registration</h1>
+            <p class="soomali">Formka isqorista Tababarka Horumarin Webbyada</p>
+            <p>Almaas University - Jaamacadda Almaas</p>
+        </div>
+
+        <div class="form-container">
+            <form id="workshopForm">
+                <!-- Personal Information Section -->
+                <div class="section">
+                    <h2 class="section-title">Personal Information / Macluumaadka Shaqsiyeed</h2>
+
+                    <div class="form-group">
+                        <label for="fullname" class="required">Full Name / Magaca Oo Dhan</label>
+                        <span class="soomali-label">Fadlan geli magacaaga oo dhan</span>
+                        <input type="text" id="fullname" name="fullname" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="required">Email / Iimaylka</label>
+                        <span class="soomali-label">Geli iimaylkaaga shaqadeed</span>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="required">Phone Number / Lambarka Taleefanka</label>
+                        <span class="soomali-label">Geli lambarka taleefankaaga</span>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+
+                </div>
+
+                <!-- Academic Information Section -->
+                <div class="section">
+                    <h2 class="section-title">Academic Information / Macluumaadka Akademiga</h2>
+
+                    <div class="form-group">
+                        <label for="faculty" class="required">Faculty / Kuliyadda</label>
+                        <span class="soomali-label">Xaggee ka tihiin jaamacadda?</span>
+                        <select id="faculty" name="faculty" required>
+                            <option value="">Select / Dooro</option>
+                            <option value="ict">ICT / Teknoolojiyada Macluumaadka</option>
+                            <option value="engineering">Engineering / Injineernimada</option>
+                            <option value="business">Business / Ganacsiga</option>
+                            <option value="education">Education / Tacliinta</option>
+                            <option value="other">Other / Kale</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="level" class="required">Level / Heerka</label>
+                        <span class="soomali-label">Waa heerkaaad ku tahay jaamacadda?</span>
+                        <select id="level" name="level" required>
+                            <option value="">Select / Dooro</option>
+                            <option value="year1">Year 1 / Sannadka 1aad</option>
+                            <option value="year2">Year 2 / Sannadka 2aad</option>
+                            <option value="year3">Year 3 / Sannadka 3aad</option>
+                            <option value="year4">Year 4 / Sannadka 4aad</option>
+                            <option value="postgrad">Postgraduate / Dabacusliga</option>
+                            <option value="other">Other / Kale</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Experience Level Section -->
+                <div class="section">
+                    <h2 class="section-title">Technical Background / Xirfadda Teknikaniga</h2>
+
+                    <div class="form-group">
+                        <label for="experience" class="required">Web Development Experience / Khibrada Horumarin
+                            Webbiyada</label>
+                        <span class="soomali-label">Khibraddaada horumarin webbiyada intee le'eg tahay?</span>
+                        <select id="experience" name="experience" required>
+                            <option value="">Select / Dooro</option>
+                            <option value="none">No Experience / Khibrad malahan</option>
+                            <option value="beginner">Beginner / Bilowgaye</option>
+                            <option value="intermediate">Intermediate / Dhexdhexaad</option>
+                            <option value="advanced">Advanced / Sare</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Programming Languages You Know / Luqadaha Barnaamijyada aad u
+                            taqaanid</label>
+                        <span class="soomali-label">Dooro luqadaha barnaamijyada aad taqaanid</span>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="languages" value="html"> HTML</label>
+                            <label><input type="checkbox" name="languages" value="css"> CSS</label>
+                            <label><input type="checkbox" name="languages" value="javascript"> JavaScript</label>
+                            <label><input type="checkbox" name="languages" value="python"> Python</label>
+                            <label><input type="checkbox" name="languages" value="java"> Java</label>
+                            <label><input type="checkbox" name="languages" value="none"> None / Midna</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workshop Expectations Section -->
+                <div class="section">
+                    <h2 class="section-title">Workshop Expectations / Rajaynta Tababarka</h2>
+
+                    <div class="form-group">
+                        <label for="expectations" class="required">What do you hope to learn from this workshop? /
+                            Maxaad ka rajaysaa tababarkan?</label>
+                        <span class="soomali-label">Maxaad rajaynaysaa inaad barato tababarkan?</span>
+                        <textarea id="expectations" name="expectations" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projects">Do you have any specific projects in mind? / Ma haysaa mashruuc gaar ah
+                            aad rabto inaad sameyso?</label>
+                        <span class="soomali-label">Haddii ay jiraan mashruuc gaar ah aad rabto inaad tababarkan ka
+                            shaqeysid</span>
+                        <textarea id="projects" name="projects" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" class="submit-btn">Submit Form / Gudbi Foomka</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>Almaas University &copy; 2025 - Questions? Email us at info@almaas.edu.so</p>
+            <p>Jaamacadda Almaas &copy; 2025 - Su'aalo? Nagala soo xiriir info@almaas.edu.so</p>
+        </div>
+    </div>
+
+    <!-- ...existing code... -->
+    <script>
+        const supabaseUrl = 'https://vpbwwfcjauxiywwqucjr.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwYnd3ZmNqYXV4aXl3d3F1Y2pyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY4OTIzNjYsImV4cCI6MjA3MjQ2ODM2Nn0.5aF5ABj8K5yxeAq01PaOWP7njoQRjDemxyT5rkaIt-g';
+        const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        document.getElementById('workshopForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const payload = {
+                fullname: form.fullname.value.trim(),
+                email: form.email.value.trim(),
+                phone: form.phone.value.trim(),
+                faculty: form.faculty.value,
+                level: form.level.value,
+                experience: form.experience.value,
+                languages: Array.from(form.querySelectorAll('input[name="languages"]:checked')).map(cb => cb.value).join(','),
+                expectations: form.expectations.value.trim(),
+                projects: form.projects.value.trim()
+            };
+
+            try {
+                const { error } = await supabaseClient
+                    .from('registrations')
+                    .insert(payload);
+
+                if (!error) {
+                    alert('Mahadsanid! Your registration has been submitted. / Waad ku guulaysatay isku qorista!');
+                    form.reset();
+                } else {
+                    console.error('Supabase insert error:', error);
+                    alert('Error submitting form: ' + [error.message, error.details, error.hint].filter(Boolean).join(' — '));
+                }
+            } catch (err) {
+                console.error('Unexpected error submitting form:', err);
+                alert('Unexpected error submitting form. See console for details.');
+            }
+        });
+    </script>
+    <!-- ...existing code... -->
+</body>
+
+</html>
